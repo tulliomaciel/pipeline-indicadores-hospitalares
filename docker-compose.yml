@@ -85,6 +85,7 @@ services:
       interval: 10s
       timeout: 5s
       retries: 30
+      start_period: 120s
     restart: unless-stopped
 
   airflow-scheduler:
@@ -92,9 +93,10 @@ services:
     command: scheduler
     healthcheck:
       test: ["CMD-SHELL", "airflow jobs check --job-type SchedulerJob --hostname \"$${HOSTNAME}\""]
-      interval: 15s
-      timeout: 10s
-      retries: 20
+      interval: 30s
+      timeout: 30s
+      retries: 10
+      start_period: 90s
     restart: unless-stopped
 
 volumes:
